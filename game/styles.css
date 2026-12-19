@@ -1,0 +1,42 @@
+/* Aurora Ring Courier page shell: the canvas is the whole game. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #10182e; }
+body {
+  font-family: "Trebuchet MS", Verdana, system-ui, sans-serif;
+  color: #fff7e6;
+  -webkit-user-select: none; user-select: none;
+  touch-action: none;
+}
+#stage {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #31406e 0%, #182242 55%, #0b1024 100%);
+}
+#sky {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  background: #87b7d9;
+  box-shadow: 0 24px 80px rgba(0,0,0,.55);
+  cursor: crosshair;
+}
+#fallback { display: none; position: fixed; inset: auto 0 24px 0; text-align: center; font-size: 18px; }
+#touch-controls { position: fixed; inset: auto 0 0 0; pointer-events: none; }
+.touch-btn {
+  position: fixed; bottom: 18px;
+  width: 58px; height: 58px; border-radius: 50%;
+  border: 2px solid rgba(255,247,230,.75);
+  background: rgba(16,24,46,.42); color: #fff7e6;
+  font: 700 15px "Trebuchet MS", Verdana, sans-serif;
+  pointer-events: auto; opacity: 0; transition: opacity .25s ease;
+}
+body.touch-used .touch-btn { opacity: .92; }
+.touch-btn:active { background: rgba(255,176,66,.65); }
+.left-bank { left: 18px; } .right-bank { left: 88px; }
+.climb { right: 88px; bottom: 88px; } .dive { right: 88px; }
+.throttle { right: 18px; bottom: 88px; width: 66px; }
+.drop { right: 18px; width: 66px; }
+@media (max-width: 640px) {
+  .touch-btn { width: 50px; height: 50px; font-size: 12px; }
+}
